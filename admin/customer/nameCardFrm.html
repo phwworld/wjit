@@ -76,7 +76,7 @@
                 <div class="container-fluid">
                     <div class="row">
                         <div class="col-sm-12">
-                            <h3 class="mb-0">네임카드 관리</h3>
+                            <h3 class="mb-0">네임카드 관리<span class="page-title-info">(국문)</span></h3>
                         </div>
                     </div>
                 </div>
@@ -88,12 +88,43 @@
                 <div class="container-fluid">
                     <div class="card">
                         <div class="card-body">
-                            <form action="">
+                            <form action="" id="nameCardForm">
+                                <!-- 노출 타입 -->
+                                <div class="row mb-3">
+                                    <span class="col-sm-2 col-form-label text-center fw-bold">노출 타입</span>
+                                    <div class="col-sm-10 d-flex align-items-center">
+                                        <div class="form-check me-5">
+                                            <input class="form-check-input" type="radio" name="exposeType" id="expose_basic" value="basic" checked>
+                                            <label class="form-check-label" for="expose_basic">기본형</label>
+                                        </div>
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="radio" name="exposeType" id="expose_expert" value="expert">
+                                            <label class="form-check-label" for="expose_expert">지정 담당자형</label>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- 로고 타입 -->
+                                <div class="row mb-3">
+                                    <span class="col-sm-2 col-form-label text-center fw-bold">로고 타입</span>
+                                    <div class="col-sm-10 d-flex align-items-center">
+                                        <div class="form-check me-5">
+                                            <input class="form-check-input" type="radio" name="logoType" id="logo_image" value="image" checked>
+                                            <label class="form-check-label" for="logo_image">이미지형</label>
+                                        </div>
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="radio" name="logoType" id="logo_text" value="text">
+                                            <label class="form-check-label" for="logo_text">텍스트형</label>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- 구분1 -->
                                 <div class="row mb-3">
                                     <label for="category1" class="col-sm-2 col-form-label text-center fw-bold">구분1</label>
                                     <div class="col-sm-10">
-                                        <select class="form-select" name="category1" id="category1">
-                                            <option value="" selected>구분1</option>
+                                        <select class="form-select" name="category1" id="category1" style="max-width: 320px;">
+                                            <option value="" selected>선택</option>
                                             <option>AI</option>
                                             <option>SOLUTION</option>
                                             <option>ERP</option>
@@ -102,48 +133,136 @@
                                         </select>
                                     </div>
                                 </div>
-                            
+
+                                <!-- 구분2 -->
                                 <div class="row mb-3">
                                     <label for="category2" class="col-sm-2 col-form-label text-center fw-bold">구분2</label>
                                     <div class="col-sm-10">
-                                        <select class="form-select" name="category2" id="category2">
-                                            <option value="" selected>구분2</option>
+                                        <select class="form-select" name="category2" id="category2" style="max-width: 320px;" disabled>
+                                            <option value="" selected>선택</option>
                                             <option>AWS(Amazon Web Services)</option>
                                         </select>
                                     </div>
                                 </div>
-                            
+
+                                <!-- TEL -->
                                 <div class="row mb-3">
                                     <label for="tel" class="col-sm-2 col-form-label text-center fw-bold">TEL</label>
                                     <div class="col-sm-10">
-                                        <input type="text" class="form-control" name="tel" id="tel">
+                                        <input type="text" class="form-control" name="tel" id="tel" placeholder="02-0000-0000" style="max-width: 320px;">
                                     </div>
                                 </div>
-                            
+
+                                <!-- E-mail -->
                                 <div class="row mb-3">
                                     <label for="email" class="col-sm-2 col-form-label text-center fw-bold">E-mail</label>
                                     <div class="col-sm-10">
-                                        <input type="email" class="form-control" name="email" id="email">
+                                        <input type="email" class="form-control" name="email" id="email" placeholder="example@woongjin.co.kr" style="max-width: 320px;">
                                     </div>
                                 </div>
-                            
-                                <div class="row mb-3">
-                                    <label for="image" class="col-sm-2 col-form-label text-center fw-bold">이미지 등록</label>
+
+                                <!-- 이미지 (이미지형) -->
+                                <div class="row mb-3" id="logoImageRow">
+                                    <label for="logoImage" class="col-sm-2 col-form-label text-center fw-bold">이미지</label>
                                     <div class="col-sm-10">
-                                        <input class="form-control d-inline-block" type="file" id="image">
+                                        <input class="form-control" type="file" name="logoImage" id="logoImage" accept=".jpg,.jpeg,.png">
+                                        <span class="d-block mt-1 text-primary">* 등록 가능 확장자 : jpg, jpeg, png</span>
+                                        <span class="d-block text-primary">* 파일 최대크기 10MB</span>
+                                        <span class="d-block text-primary">* 권장 이미지 사이즈 400 X 250</span>
                                     </div>
                                 </div>
-                            
+
+                                <!-- 텍스트 (텍스트형) -->
+                                <div class="row mb-3 d-none" id="logoTextRow">
+                                    <label for="logoText" class="col-sm-2 col-form-label text-center fw-bold">텍스트</label>
+                                    <div class="col-sm-10">
+                                        <input type="text" class="form-control" name="logoText" id="logoText" placeholder="예: WOONGJIN AICC" style="max-width: 320px;">
+                                    </div>
+                                </div>
+
+                                <!-- 활성 여부 -->
                                 <div class="row mb-3">
-                                    <span class="col-sm-2 col-form-label text-center fw-bold">활성 여부</span>
+                                    <span class="col-sm-2 col-form-label text-center fw-bold">활성여부</span>
                                     <div class="col-sm-10 d-flex align-items-center">
                                         <div class="form-check me-5">
-                                            <input class="form-check-input" type="radio" name="display" id="display_y" checked>
+                                            <input class="form-check-input" type="radio" name="display" id="display_y" value="Y" checked>
                                             <label class="form-check-label" for="display_y">활성</label>
                                         </div>
                                         <div class="form-check">
-                                            <input class="form-check-input" type="radio" name="display" id="display_n">
+                                            <input class="form-check-input" type="radio" name="display" id="display_n" value="N">
                                             <label class="form-check-label" for="display_n">비활성</label>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- 지정 담당자 (지정 담당자형일 때만 노출) -->
+                                <div id="expertSection" class="d-none">
+                                    <hr class="my-4">
+
+                                    <div class="row mb-3 align-items-center">
+                                        <div class="col-sm-2">
+                                            <span class="col-form-label text-center fw-bold d-block">지정 담당자</span>
+                                        </div>
+                                        <div class="col-sm-10 d-flex justify-content-between align-items-center">
+                                            <span class="text-secondary" id="expertCountLabel">(1 / 최대 3명)</span>
+                                            <button type="button" class="btn btn-primary btn-sm" id="btnAddExpert">
+                                                <i class="bi bi-plus-lg"></i> 담당자 추가
+                                            </button>
+                                        </div>
+                                    </div>
+
+                                    <div id="expertList">
+                                        <!-- 담당자 1 (기본 노출, 삭제 불가) -->
+                                        <div class="card mb-3 expert-item" data-expert-index="1">
+                                            <div class="card-header bg-light py-2">
+                                                <div class="row align-items-center">
+                                                    <div class="col-sm-2">
+                                                        <strong class="col-form-label text-center fw-bold d-block expert-title">담당자 1</strong>
+                                                    </div>
+                                                    <div class="col-sm-10 text-end expert-header-actions"></div>
+                                                </div>
+                                            </div>
+                                            <div class="card-body">
+                                                <div class="row mb-3">
+                                                    <label class="col-sm-2 col-form-label text-center fw-bold">사진</label>
+                                                    <div class="col-sm-10">
+                                                        <input class="form-control" type="file" name="expertPhoto1" accept=".jpg,.jpeg,.png">
+                                                        <span class="d-block mt-1 text-primary">* 등록 가능 확장자 : jpg, jpeg, png</span>
+                                                        <span class="d-block text-primary">* 파일 최대크기 10MB</span>
+                                                        <span class="d-block text-primary">* 정사각 권장</span>
+                                                    </div>
+                                                </div>
+                                                <div class="row mb-3">
+                                                    <label class="col-sm-2 col-form-label text-center fw-bold">소속</label>
+                                                    <div class="col-sm-10">
+                                                        <input type="text" class="form-control" name="expertDept1" placeholder="예: VC 사업본부" style="max-width: 320px;">
+                                                    </div>
+                                                </div>
+                                                <div class="row mb-3">
+                                                    <label class="col-sm-2 col-form-label text-center fw-bold">성명</label>
+                                                    <div class="col-sm-10">
+                                                        <input type="text" class="form-control" name="expertName1" placeholder="예: 임연제" style="max-width: 320px;">
+                                                    </div>
+                                                </div>
+                                                <div class="row mb-3">
+                                                    <label class="col-sm-2 col-form-label text-center fw-bold">직책</label>
+                                                    <div class="col-sm-10">
+                                                        <input type="text" class="form-control" name="expertTitle1" placeholder="예: 상무" style="max-width: 320px;">
+                                                    </div>
+                                                </div>
+                                                <div class="row mb-3">
+                                                    <label class="col-sm-2 col-form-label text-center fw-bold">키워드1 <span class="text-danger">*</span></label>
+                                                    <div class="col-sm-10">
+                                                        <input type="text" class="form-control" name="expertKeyword1_1" placeholder="예: AICC" style="max-width: 320px;">
+                                                    </div>
+                                                </div>
+                                                <div class="row mb-0">
+                                                    <label class="col-sm-2 col-form-label text-center fw-bold">키워드2</label>
+                                                    <div class="col-sm-10">
+                                                        <input type="text" class="form-control" name="expertKeyword2_1" placeholder="예: TM" style="max-width: 320px;">
+                                                    </div>
+                                                </div>
+                                            </div>
                                         </div>
                                     </div>
                                 </div>
@@ -152,7 +271,7 @@
 
                         <div class="card-footer text-end">
                             <button type="button" class="btn btn-danger">취소</button>
-                            <button type="button" class="btn btn-secondary">저장</button>
+                            <button type="button" class="btn btn-primary">저장</button>
                         </div>
                     </div>
                 </div>
@@ -163,20 +282,184 @@
     </div>
 
     <!-- Scripts -->
-    <script src="./assets/js/overlayscrollbars.browser.es6.min.js"></script>
-    <script src="./assets/js/popper.min.js"></script>
-    <script src="./assets/js/bootstrap.min.js"></script>
-    <script src="./assets/js/tabulator.min.js"></script>
-    <script src="./assets/js/adminlte.js"></script>
-    <script src="./assets/js/flatpickr.min.js"></script>
-    <script src="./assets/js/flatpickr_ko.js"></script>
+    <script src="../assets/js/overlayscrollbars.browser.es6.min.js"></script>
+    <script src="../assets/js/popper.min.js"></script>
+    <script src="../assets/js/bootstrap.min.js"></script>
+    <script src="../assets/js/tabulator.min.js"></script>
+    <script src="../assets/js/adminlte.js"></script>
     <!-- //Scripts -->
 
     <script>
-        flatpickr(".flatpickr-wrapper", {
-            wrap: true,
-            locale: "ko",
-        });
+        (function () {
+            var MAX_EXPERT = 3;
+            var expertList = document.getElementById("expertList");
+            var expertSection = document.getElementById("expertSection");
+            var expertCountLabel = document.getElementById("expertCountLabel");
+            var btnAddExpert = document.getElementById("btnAddExpert");
+            var category1 = document.getElementById("category1");
+            var category2 = document.getElementById("category2");
+            var logoImageRow = document.getElementById("logoImageRow");
+            var logoTextRow = document.getElementById("logoTextRow");
+
+            function getExpertCount() {
+                return expertList.querySelectorAll(".expert-item").length;
+            }
+
+            function updateExpertUi() {
+                var count = getExpertCount();
+                expertCountLabel.textContent = "(" + count + " / 최대 " + MAX_EXPERT + "명)";
+                btnAddExpert.disabled = count >= MAX_EXPERT;
+            }
+
+            function createExpertItem(index) {
+                var card = document.createElement("div");
+                card.className = "card mb-3 expert-item";
+                card.setAttribute("data-expert-index", String(index));
+                card.innerHTML =
+                    '<div class="card-header bg-light py-2">' +
+                        '<div class="row align-items-center">' +
+                            '<div class="col-sm-2">' +
+                                '<strong class="col-form-label text-center fw-bold d-block expert-title">담당자 ' + index + '</strong>' +
+                            '</div>' +
+                            '<div class="col-sm-10 text-end expert-header-actions">' +
+                                '<button type="button" class="btn btn-outline-danger btn-sm btn-remove-expert">삭제</button>' +
+                            '</div>' +
+                        '</div>' +
+                    '</div>' +
+                    '<div class="card-body">' +
+                        '<div class="row mb-3">' +
+                            '<label class="col-sm-2 col-form-label text-center fw-bold">사진</label>' +
+                            '<div class="col-sm-10">' +
+                                '<input class="form-control" type="file" name="expertPhoto' + index + '" accept=".jpg,.jpeg,.png">' +
+                                '<span class="d-block mt-1 text-primary">* 등록 가능 확장자 : jpg, jpeg, png</span>' +
+                                '<span class="d-block text-primary">* 파일 최대크기 10MB</span>' +
+                                '<span class="d-block text-primary">* 정사각 권장</span>' +
+                            '</div>' +
+                        '</div>' +
+                        '<div class="row mb-3">' +
+                            '<label class="col-sm-2 col-form-label text-center fw-bold">소속</label>' +
+                            '<div class="col-sm-10">' +
+                                '<input type="text" class="form-control" name="expertDept' + index + '" placeholder="예: VC 사업본부" style="max-width: 320px;">' +
+                            '</div>' +
+                        '</div>' +
+                        '<div class="row mb-3">' +
+                            '<label class="col-sm-2 col-form-label text-center fw-bold">성명</label>' +
+                            '<div class="col-sm-10">' +
+                                '<input type="text" class="form-control" name="expertName' + index + '" placeholder="예: 임연제" style="max-width: 320px;">' +
+                            '</div>' +
+                        '</div>' +
+                        '<div class="row mb-3">' +
+                            '<label class="col-sm-2 col-form-label text-center fw-bold">직책</label>' +
+                            '<div class="col-sm-10">' +
+                                '<input type="text" class="form-control" name="expertTitle' + index + '" placeholder="예: 상무" style="max-width: 320px;">' +
+                            '</div>' +
+                        '</div>' +
+                        '<div class="row mb-3">' +
+                            '<label class="col-sm-2 col-form-label text-center fw-bold">키워드1 <span class="text-danger">*</span></label>' +
+                            '<div class="col-sm-10">' +
+                                '<input type="text" class="form-control" name="expertKeyword1_' + index + '" placeholder="예: AICC" style="max-width: 320px;">' +
+                            '</div>' +
+                        '</div>' +
+                        '<div class="row mb-0">' +
+                            '<label class="col-sm-2 col-form-label text-center fw-bold">키워드2</label>' +
+                            '<div class="col-sm-10">' +
+                                '<input type="text" class="form-control" name="expertKeyword2_' + index + '" placeholder="예: TM" style="max-width: 320px;">' +
+                            '</div>' +
+                        '</div>' +
+                    '</div>';
+                return card;
+            }
+
+            function reindexExperts() {
+                var items = expertList.querySelectorAll(".expert-item");
+                items.forEach(function (item, idx) {
+                    var index = idx + 1;
+                    item.setAttribute("data-expert-index", String(index));
+                    var title = item.querySelector(".expert-title");
+                    if (title) title.textContent = "담당자 " + index;
+
+                    var actions = item.querySelector(".expert-header-actions");
+                    var removeBtn = item.querySelector(".btn-remove-expert");
+                    if (index === 1) {
+                        if (removeBtn) removeBtn.remove();
+                    } else if (!removeBtn && actions) {
+                        var btn = document.createElement("button");
+                        btn.type = "button";
+                        btn.className = "btn btn-outline-danger btn-sm btn-remove-expert";
+                        btn.textContent = "삭제";
+                        actions.appendChild(btn);
+                    }
+
+                    var photo = item.querySelector('input[type="file"]');
+                    var dept = item.querySelector('input[name^="expertDept"]');
+                    var name = item.querySelector('input[name^="expertName"]');
+                    var titleInput = item.querySelector('input[name^="expertTitle"]');
+                    var kw1 = item.querySelector('input[name^="expertKeyword1"]');
+                    var kw2 = item.querySelector('input[name^="expertKeyword2"]');
+                    if (photo) photo.name = "expertPhoto" + index;
+                    if (dept) dept.name = "expertDept" + index;
+                    if (name) name.name = "expertName" + index;
+                    if (titleInput) titleInput.name = "expertTitle" + index;
+                    if (kw1) kw1.name = "expertKeyword1_" + index;
+                    if (kw2) kw2.name = "expertKeyword2_" + index;
+                });
+                updateExpertUi();
+            }
+
+            // 노출 타입
+            document.querySelectorAll('input[name="exposeType"]').forEach(function (radio) {
+                radio.addEventListener("change", function () {
+                    if (this.value === "expert") {
+                        expertSection.classList.remove("d-none");
+                    } else {
+                        expertSection.classList.add("d-none");
+                    }
+                });
+            });
+
+            // 로고 타입
+            document.querySelectorAll('input[name="logoType"]').forEach(function (radio) {
+                radio.addEventListener("change", function () {
+                    if (this.value === "image") {
+                        logoImageRow.classList.remove("d-none");
+                        logoTextRow.classList.add("d-none");
+                    } else {
+                        logoImageRow.classList.add("d-none");
+                        logoTextRow.classList.remove("d-none");
+                    }
+                });
+            });
+
+            // 구분1 → 구분2 활성화
+            category1.addEventListener("change", function () {
+                if (this.value) {
+                    category2.disabled = false;
+                } else {
+                    category2.value = "";
+                    category2.disabled = true;
+                }
+            });
+
+            // 담당자 추가
+            btnAddExpert.addEventListener("click", function () {
+                var count = getExpertCount();
+                if (count >= MAX_EXPERT) return;
+                expertList.appendChild(createExpertItem(count + 1));
+                updateExpertUi();
+            });
+
+            // 담당자 삭제 (담당자 2, 3만)
+            expertList.addEventListener("click", function (e) {
+                var btn = e.target.closest(".btn-remove-expert");
+                if (!btn) return;
+                var item = btn.closest(".expert-item");
+                if (!item || item.getAttribute("data-expert-index") === "1") return;
+                item.remove();
+                reindexExperts();
+            });
+
+            updateExpertUi();
+        })();
     </script>
 </body>
 
