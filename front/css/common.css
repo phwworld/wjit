@@ -865,6 +865,11 @@ main>.title.no-animate h1 {
   background-size: 100% auto;
 }
 
+.title.edmcontact {
+  background: url(../img/common/bg_title_company_mo.png) no-repeat;
+  background-size: 100% auto;
+}
+
 :lang(en) .title.company.contact {
   aspect-ratio: 1.0141 / 1.15;
 }
@@ -1628,6 +1633,11 @@ main>.title:has(+.content>:first-child.inner-cont>:first-child:not(form)) {
     background-image: none;
   }
 
+  .title.edmcontact {
+    background: url(../img/common/bg_title_company.png) no-repeat center top;
+    background-size: auto 100%;
+  }
+
   :lang(en) .title.company.contact {
     aspect-ratio: auto;
   }
@@ -2053,6 +2063,11 @@ main>.title:has(+.content>:first-child.inner-cont>:first-child:not(form)) {
   .title.mediaroom,
   .title.company {
     background-image: none;
+  }
+
+  .title.edmcontact {
+    background: url(../img/common/bg_title_company.png) no-repeat center top;
+    background-size: auto 100%;
   }
 
   :lang(en) .title.company.contact {

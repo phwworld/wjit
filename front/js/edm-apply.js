@@ -52,6 +52,16 @@
 		return true;
 	}
 
+	/** 제목칸이 있는 화면은 api에 제목 항목이 없어 내용 앞에 붙여 보낸다. */
+	function contentOf(form) {
+		var content = field(form, "content").value.trim();
+		var subject = field(form, "subject");
+		if (subject && subject.value.trim()) {
+			return "[제목] " + subject.value.trim() + "\n\n" + content;
+		}
+		return content;
+	}
+
 	function toRequest(form) {
 		return {
 			userName: field(form, "userName").value.trim(),
@@ -64,7 +74,7 @@
 			emailId: field(form, "emailId").value.trim(),
 			emailDomain: field(form, "emailDomain").value.trim(),
 			counselYn: checkedRadio(form, "counselYn"),
-			content: field(form, "content").value.trim(),
+			content: contentOf(form),
 			agreeYn1: field(form, "agreeYn1").checked,
 			agreeYn2: field(form, "agreeYn2").checked
 		};
