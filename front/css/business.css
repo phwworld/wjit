@@ -1365,6 +1365,9 @@
     text-align: center;
 }
 
+/* whrm */
+.whrm-cont1 {}
+
 /* s4hana */
 .s4hana-cont1>div {
     display: flex;
@@ -4969,6 +4972,14 @@
         line-height: 1.2;
     }
 
+    /* whrm */
+    .whrm-cont1 {
+        text-align: center;
+    }
+    .whrm-cont1 img {
+        width: initial !important;
+    }
+
     /* s4hana */
     .s4hana-cont1>div {
         flex-wrap: nowrap;
@@ -7981,6 +7992,14 @@
         font-size: 2.4rem;
         line-height: 1.2;
     }
+
+    /* whrm */
+    .whrm-cont1 {
+        text-align: center;
+    }
+    .whrm-cont1 img {
+        width: initial !important;
+    } 
 
     /* s4hana */
     .s4hana-cont1>div {

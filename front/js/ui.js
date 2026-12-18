@@ -742,6 +742,10 @@ function initInflowSelect() {
     };
 
     inflowSelect.addEventListener("change", updateInflowOther);
+
+    // 서버 오류 시 문의하기 페이지로 다시 돌아올 경우, 기타 선택 시 입력값 SHOW
+    const isOther = inflowSelect.value === "17" || inflowSelect.value === "기타";
+    inflowOtherInput.classList.toggle("show", isOther);
 }
 
 /* ==========================================================================
